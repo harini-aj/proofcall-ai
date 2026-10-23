@@ -415,7 +415,7 @@ the intake gatekeeper.
 
 #### 2.1 Pydantic data contracts
 
--   [ ] Implement the models in `src/graph/state.py`:
+-   [x] Implement the models in `src/graph/state.py`:
     -   `AudioInput`
     -   `AudioProperties`
     -   `PIIScanResult`
@@ -430,48 +430,48 @@ the intake gatekeeper.
     -   `ComplianceFlag`
     -   `QAScoreResult`
     -   `CallReport`
--   [ ] Define `ResolutionStatus` as a string enum with `resolved`,
+-   [x] Define `ResolutionStatus` as a string enum with `resolved`,
     `unresolved`, and `escalated`.
--   [ ] Constrain `TranscriptionSegment.confidence` to the range
+-   [x] Constrain `TranscriptionSegment.confidence` to the range
     0.0--1.0.
--   [ ] Constrain `QADimensionScore.score` to the range 1--5.
--   [ ] Constrain `QAScoreResult.overall_score` to the range 1.0--5.0.
--   [ ] Define `PipelineState` as `TypedDict(total=False)` with
+-   [x] Constrain `QADimensionScore.score` to the range 1--5.
+-   [x] Constrain `QAScoreResult.overall_score` to the range 1.0--5.0.
+-   [x] Define `PipelineState` as `TypedDict(total=False)` with
     `audio_input`, `intake`, `transcription`, `summary`, `qa_scores`,
     `report`, `error`, and `status`.
 
 #### 2.2 Intake agent
 
--   [ ] Implement `src/agents/intake.py`.
--   [ ] Implement `run_intake()`.
--   [ ] Generate a unique UUID `call_id` for each call.
--   [ ] Validate the uploaded audio using the audio utilities.
--   [ ] Return a failed `IntakeResult` for invalid audio instead of
+-   [x] Implement `src/agents/intake.py`.
+-   [x] Implement `run_intake()`.
+-   [x] Generate a unique UUID `call_id` for each call.
+-   [x] Validate the uploaded audio using the audio utilities.
+-   [x] Return a failed `IntakeResult` for invalid audio instead of
     allowing an uncaught exception to propagate.
--   [ ] For WAV files, check duration from the file header using
+-   [x] For WAV files, check duration from the file header using
     `wave.open()` and a `BytesIO` buffer before the general size check,
     as specified in the milestone guide.
--   [ ] Write valid audio to a temporary file using
+-   [x] Write valid audio to a temporary file using
     `tempfile.NamedTemporaryFile` with the correct suffix.
--   [ ] Scan optional `caller_id` and `department` metadata for PII.
--   [ ] Detect SSNs, credit-card-like digit sequences, email addresses,
+-   [x] Scan optional `caller_id` and `department` metadata for PII.
+-   [x] Detect SSNs, credit-card-like digit sequences, email addresses,
     and phone numbers in metadata.
--   [ ] Return `PIIScanResult` with the detected fields.
--   [ ] Add `_make_failed_result()`, `_EMPTY_AUDIO_PROPS`, and
+-   [x] Return `PIIScanResult` with the detected fields.
+-   [x] Add `_make_failed_result()`, `_EMPTY_AUDIO_PROPS`, and
     `_EMPTY_PII` helpers/constants to simplify failure paths.
 -   [ ] Ensure temporary files have a clear lifecycle and are cleaned up
     appropriately.
 
 #### 2.3 Tests
 
--   [ ] Create `tests/unit/test_state.py`.
--   [ ] Create `tests/unit/test_intake.py`.
--   [ ] Test valid WAV intake.
--   [ ] Test empty and unsupported files.
--   [ ] Test WAV duration over 60 minutes.
--   [ ] Test PII detection in metadata.
--   [ ] Test that consecutive intake calls receive different UUIDs.
--   [ ] Test Pydantic validation failures for out-of-range confidence
+-   [x] Create `tests/unit/test_state.py`.
+-   [x] Create `tests/unit/test_intake.py`.
+-   [x] Test valid WAV intake.
+-   [x] Test empty and unsupported files.
+-   [x] Test WAV duration over 60 minutes.
+-   [x] Test PII detection in metadata.
+-   [x] Test that consecutive intake calls receive different UUIDs.
+-   [x] Test Pydantic validation failures for out-of-range confidence
     and scores.
 
 ### Deliverable
