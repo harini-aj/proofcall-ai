@@ -257,33 +257,39 @@ def _clean_transcript_text(text: str) -> str:
     cleaned = _FOOTER_PATTERN.sub("", cleaned)
     cleaned = _NON_SPEECH_PATTERN.sub(" ", cleaned)
 
-    words = cleaned.split()
-    deduplicated: list[str] = []
-    index = 0
-    while index < len(words):
-        repeated_phrase_size = 0
-        max_phrase_size = min(12, (len(words) - index) // 2)
-        for phrase_size in range(max_phrase_size, 0, -1):
-            phrase = words[index : index + phrase_size]
-            following_phrase = words[index + phrase_size : index + 2 * phrase_size]
-            if [word.casefold() for word in phrase] == [
-                word.casefold() for word in following_phrase
-            ]:
-                repeated_phrase_size = phrase_size
-                deduplicated.extend(phrase)
-                index += phrase_size * 2
-                while [
-                    word.casefold()
-                    for word in words[index : index + phrase_size]
-                ] == [word.casefold() for word in phrase]:
-                    index += phrase_size
-                break
+    cleaned = " ".join(cleaned.split())
+    while True:
+        words = cleaned.split()
+        deduplicated: list[str] = []
+        index = 0
+        while index < len(words):
+            repeated_phrase_size = 0
+            max_phrase_size = min(12, (len(words) - index) // 2)
+            for phrase_size in range(max_phrase_size, 0, -1):
+                phrase = words[index : index + phrase_size]
+                following_phrase = words[index + phrase_size : index + 2 * phrase_size]
+                if [word.casefold() for word in phrase] == [
+                    word.casefold() for word in following_phrase
+                ]:
+                    repeated_phrase_size = phrase_size
+                    deduplicated.extend(phrase)
+                    index += phrase_size * 2
+                    while [
+                        word.casefold()
+                        for word in words[index : index + phrase_size]
+                    ] == [word.casefold() for word in phrase]:
+                        index += phrase_size
+                    break
 
-        if not repeated_phrase_size:
-            deduplicated.append(words[index])
-            index += 1
+            if not repeated_phrase_size:
+                deduplicated.append(words[index])
+                index += 1
 
-    cleaned = " ".join(deduplicated).strip()
+        deduplicated_text = " ".join(deduplicated).strip()
+        if deduplicated_text == cleaned:
+            break
+        cleaned = deduplicated_text
+
     if _NON_SPEECH_ONLY_PATTERN.fullmatch(cleaned):
         return ""
     return cleaned

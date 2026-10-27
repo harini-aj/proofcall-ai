@@ -10,7 +10,11 @@ PII_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     ),
     (
         re.compile(
-            r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)"
+            r"(?<!\d)(?:\d{13,19}|"
+            r"\d{4}(?:[ -]\d{4}){2}[ -]\d{1,3}|"
+            r"\d{4}(?:[ -]\d{4}){3}(?:[ -]\d{1,3})?|"
+            r"\d{4}[ -]\d{6}[ -]\d{5}|"
+            r"\d{4}[ -]\d{6}[ -]\d{4}(?:[ -]\d{4})?)(?!\d)"
         ),
         "CREDIT_CARD",
     ),
@@ -25,9 +29,9 @@ PII_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     ),
     (
         re.compile(
-            r"(?<!\w)(?:\+?\d{1,3}[\s.-]?)?"
-            r"(?:\(\d{2,4}\)|\d{2,4})[\s.-]*"
-            r"\d{3,4}[\s.-]*\d{3,4}(?!\w)"
+            r"(?<!\w)(?:\+1[\s.-]?)?"
+            r"(?:\(\d{3}\)[\s.-]?\d{3}[\s.-]\d{4}"
+            r"|\d{3}[\s.-]\d{3}[\s.-]\d{4})(?!\w)"
         ),
         "PHONE",
     ),
@@ -50,25 +54,16 @@ def redact_pii(text: str) -> str:
     matches.sort(
         key=lambda match: (
             match[0],
-            -_PATTERN_PRIORITY[match[2]],
-            match[1],
-        ),
-        reverse=True,
+            -match[1],
+            _PATTERN_PRIORITY[match[2]],
+        )
     )
 
     non_overlapping: list[tuple[int, int, str]] = []
     for match in matches:
         start, end, _ = match
-        overlapping_indexes = [
-            index
-            for index, (selected_start, selected_end, _) in enumerate(non_overlapping)
-            if start < selected_end and selected_start < end
-        ]
-        if overlapping_indexes:
-            if any(non_overlapping[index][0] <= start for index in overlapping_indexes):
-                continue
-            for index in reversed(overlapping_indexes):
-                non_overlapping.pop(index)
+        if non_overlapping and start < non_overlapping[-1][1]:
+            continue
         non_overlapping.append(match)
 
     redacted = text

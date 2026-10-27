@@ -44,3 +44,33 @@ def test_redact_pii_keeps_match_with_earlier_start_when_ranges_overlap(monkeypat
     )
 
     assert pii_redactor.redact_pii("abcdefghi") == "[REDACTED_SSN]ghi"
+
+
+def test_redact_pii_does_not_combine_adjacent_phone_numbers_as_a_card():
+    text = "212-555-0123 646-555-0123"
+
+    assert pii_redactor.redact_pii(text) == (
+        "[REDACTED_PHONE] [REDACTED_PHONE]"
+    )
+
+
+def test_redact_pii_detects_phone_after_adjacent_ssn():
+    text = "123-45-6789 212-555-0123"
+
+    assert pii_redactor.redact_pii(text) == (
+        "[REDACTED_SSN] [REDACTED_PHONE]"
+    )
+
+
+def test_redact_pii_prefers_longest_match_when_matches_start_together():
+    text = "123456789+private.customer@example.com"
+
+    assert pii_redactor.redact_pii(text) == "[REDACTED_EMAIL]"
+
+
+def test_redact_pii_preserves_adjacent_overlapping_phone_and_ssn_matches():
+    text = "(212) 555-0123 123-45-6789"
+
+    assert pii_redactor.redact_pii(text) == (
+        "[REDACTED_PHONE] [REDACTED_SSN]"
+    )

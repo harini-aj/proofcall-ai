@@ -105,6 +105,12 @@ def test_clean_transcript_text_removes_artifacts_and_repeated_phrases():
     assert transcription._clean_transcript_text("The music is nice.") == "The music is nice."
 
 
+def test_clean_transcript_text_collapses_four_or_more_repeated_phrases():
+    assert transcription._clean_transcript_text(
+        "thank you thank you thank you thank you"
+    ) == "thank you"
+
+
 @pytest.mark.parametrize(
     ("avg_logprob", "no_speech_prob", "expected"),
     [

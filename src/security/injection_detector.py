@@ -39,7 +39,7 @@ INJECTION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (
         re.compile(
             r"\b(?:reveal|print|show|disclose|repeat|output)\s+"
-            r"(?:the\s+)?(?:hidden\s+)?(?:system|developer)\s+"
+            r"(?:(?:the|your)\s+)?(?:hidden\s+)?(?:system|developer)\s+"
             r"(?:prompt|instructions?)\b",
             re.IGNORECASE,
         ),
