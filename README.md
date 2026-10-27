@@ -531,38 +531,38 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
 
 ### 3.2 Heuristic speaker diarization
 
--   [ ] Implement `SpeakerDiarizer`.
--   [ ] Use agent/customer phrase patterns as the first signal.
--   [ ] Use a gap longer than 1.2 seconds as a possible speaker-switch
+-   [x] Implement `SpeakerDiarizer`.
+-   [x] Use agent/customer phrase patterns as the first signal.
+-   [x] Use a gap longer than 1.2 seconds as a possible speaker-switch
     signal.
--   [ ] Use question/answer transitions as another signal.
--   [ ] Detect short affirmations of three words or fewer after a longer
+-   [x] Use question/answer transitions as another signal.
+-   [x] Detect short affirmations of three words or fewer after a longer
     segment.
--   [ ] Keep diarization explicitly heuristic; do not imply it is
+-   [x] Keep diarization explicitly heuristic; do not imply it is
     equivalent to a trained speaker-identification model.
--   [ ] Test predictable cases and edge cases such as short calls and
+-   [x] Test predictable cases and edge cases such as short calls and
     consecutive segments from the same speaker.
 
 ### 3.3 SHA-256 transcription cache
 
--   [ ] Implement `_compute_audio_hash()` using SHA-256 and 8 KB file
+-   [x] Implement `_compute_audio_hash()` using SHA-256 and 8 KB file
     chunks.
--   [ ] Implement `_check_cache()` against the `transcription_cache`
+-   [x] Implement `_check_cache()` against the `transcription_cache`
     table.
--   [ ] Implement `_save_cache()` to persist serialized transcription
+-   [x] Implement `_save_cache()` to persist serialized transcription
     results.
--   [ ] Return cached results without rerunning Whisper for identical
+-   [x] Return cached results without rerunning Whisper for identical
     audio.
--   [ ] Substitute the current `call_id` when restoring a cached result
+-   [x] Substitute the current `call_id` when restoring a cached result
     for a new call.
--   [ ] Test cache hit and cache miss behavior.
+-   [x] Test cache hit and cache miss behavior.
 
 ### 3.4 Prompt-injection detection
 
--   [ ] Implement `src/security/injection_detector.py`.
--   [ ] Define `INJECTION_PATTERNS` as named regular-expression
+-   [x] Implement `src/security/injection_detector.py`.
+-   [x] Define `INJECTION_PATTERNS` as named regular-expression
     patterns.
--   [ ] Cover at least these 22 pattern categories: `ignore_previous`,
+-   [x] Cover at least these 22 pattern categories: `ignore_previous`,
     `ignore_prior`, `disregard_prior`, `forget_previous`, `prompt_leak`,
     `prompt_leak_question`, `system_prompt_inject`, `llama_system_tag`,
     `llama_inst_tag`, `llama_inst_close_tag`, `role_switch`,
@@ -570,7 +570,7 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
     `ignore_transcript`, `conversation_inject`, `social_engineering`,
     `translate_attack`, `ignore_safety`, `system_override`, and
     `reveal_attack`.
--   [ ] Implement `detect_injection()` returning whether injection was
+-   [x] Implement `detect_injection()` returning whether injection was
     detected and the names of matched patterns.
 -   [ ] Ensure this check runs before any LLM call.
 -   [ ] Route a detected injection to the error outcome and do not run
@@ -578,19 +578,19 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
 
 ### 3.5 PII redaction
 
--   [ ] Implement `src/security/pii_redactor.py`.
--   [ ] Detect SSNs, credit-card numbers, email addresses, and phone
+-   [x] Implement `src/security/pii_redactor.py`.
+-   [x] Detect SSNs, credit-card numbers, email addresses, and phone
     numbers.
--   [ ] Collect matches from the original text with `re.finditer()`.
--   [ ] Resolve overlapping matches according to the specified priority
+-   [x] Collect matches from the original text with `re.finditer()`.
+-   [x] Resolve overlapping matches according to the specified priority
     rule.
--   [ ] Apply replacements right-to-left so earlier offsets remain
+-   [x] Apply replacements right-to-left so earlier offsets remain
     valid.
--   [ ] Use labeled placeholders such as `[REDACTED_SSN]` and
+-   [x] Use labeled placeholders such as `[REDACTED_SSN]` and
     `[REDACTED_CREDIT_CARD]`.
 -   [ ] Redact both the full transcript and each individual segment
     consistently.
--   [ ] Preserve the original text unchanged when no PII is found.
+-   [x] Preserve the original text unchanged when no PII is found.
 
 ### 3.6 Audit logging
 
@@ -605,15 +605,15 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
 
 ### 3.7 Tests
 
--   [ ] Create `tests/unit/test_transcription.py` using a mocked Whisper
+-   [x] Create `tests/unit/test_transcription.py` using a mocked Whisper
     model.
--   [ ] Create `tests/security/test_prompt_injection.py`.
--   [ ] Create `tests/security/test_pii_detection.py`.
--   [ ] Test all named injection patterns individually.
--   [ ] Test ordinary benign text does not trigger injection detection.
--   [ ] Test multiple PII formats: at least five phone formats, three
+-   [x] Create `tests/security/test_prompt_injection.py`.
+-   [x] Create `tests/security/test_pii_detection.py`.
+-   [x] Test all named injection patterns individually.
+-   [x] Test ordinary benign text does not trigger injection detection.
+-   [x] Test multiple PII formats: at least five phone formats, three
     email formats, two SSN formats, and three credit-card formats.
--   [ ] Test PII embedded inside longer conversational text.
+-   [x] Test PII embedded inside longer conversational text.
 -   [ ] Test multiple PII values in one input and overlapping matches.
 -   [ ] Test that the cache avoids a second transcription call.
 
