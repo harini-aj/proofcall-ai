@@ -50,6 +50,7 @@ controls, deterministic scoring, persistence, and observability.
 -   [Security and data handling](#security-and-data-handling)
 -   [Acceptance checklist](#acceptance-checklist)
 -   [Known specification note](#known-specification-note)
+-   [Run Docker](#setup)
 
 ------------------------------------------------------------------------
 
