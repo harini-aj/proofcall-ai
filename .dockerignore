@@ -8,3 +8,12 @@ tests
 .ruff_cache
 frontend/node_modules
 frontend/dist
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.gitignore
+.vscode
