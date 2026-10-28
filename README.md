@@ -790,41 +790,41 @@ the tested components into a controlled workflow.
 
 ### 5.1 Database models
 
--   [ ] Implement SQLAlchemy ORM models in `src/database/models.py`
+-   [x] Implement SQLAlchemy ORM models in `src/database/models.py`
     using `DeclarativeBase`.
--   [ ] Create `CallRecord` with fields for ID, unique/indexed
+-   [x] Create `CallRecord` with fields for ID, unique/indexed
     `call_id`, status, audio filename, transcript text, summary JSON, QA
     JSON, report JSON, processing timestamp, and trace ID.
--   [ ] Create `AuditLogEntry` with call ID, action, user, timestamp,
+-   [x] Create `AuditLogEntry` with call ID, action, user, timestamp,
     and details.
--   [ ] Create `TranscriptionCache` with unique/indexed audio hash,
+-   [x] Create `TranscriptionCache` with unique/indexed audio hash,
     transcription JSON, and creation timestamp.
--   [ ] Add indexes appropriate for lookups by call ID, audio hash,
+-   [x] Add indexes appropriate for lookups by call ID, audio hash,
     status, and audit timestamp where applicable.
 
 ### 5.2 Database connection/session management
 
--   [ ] Implement `src/database/connection.py`.
--   [ ] Implement a cached `get_engine()` factory for SQLite.
--   [ ] Add the configured database encryption PRAGMA key listener when
+-   [x] Implement `src/database/connection.py`.
+-   [x] Implement a cached `get_engine()` factory for SQLite.
+-   [x] Add the configured database encryption PRAGMA key listener when
     `DB_ENCRYPTION_KEY` is set, consistent with the selected SQLite
     driver.
--   [ ] Implement `init_db()`.
--   [ ] Implement `session_scope()` with reliable commit/rollback and
+-   [x] Implement `init_db()`.
+-   [x] Implement `session_scope()` with reliable commit/rollback and
     cleanup.
--   [ ] Use a cached sessionmaker factory; do not open an unmanaged raw
+-   [x] Use a cached sessionmaker factory; do not open an unmanaged raw
     connection per request.
--   [ ] Ensure tests can use a fresh temporary database.
+-   [x] Ensure tests can use a fresh temporary database.
 
 ### 5.3 Report generation and persistence
 
--   [ ] Implement `src/agents/report.py`.
--   [ ] Assemble upstream results into a complete `CallReport`.
--   [ ] Generate a downloadable PDF using ReportLab, including summary,
+-   [x] Implement `src/agents/report.py`.
+-   [x] Assemble upstream results into a complete `CallReport`.
+-   [x] Generate a downloadable PDF using ReportLab, including summary,
     QA scores, evidence, and compliance flags.
--   [ ] Generate a downloadable JSON report using Pydantic
+-   [x] Generate a downloadable JSON report using Pydantic
     serialization.
--   [ ] Persist transcript, summary JSON, QA JSON, complete report JSON,
+-   [x] Persist transcript, summary JSON, QA JSON, complete report JSON,
     status, timestamps, and trace ID.
 -   [ ] Persist cache entries separately from call records.
 -   [ ] Ensure report generation handles missing/optional fields safely.
@@ -832,17 +832,17 @@ the tested components into a controlled workflow.
 ### 5.4 LangGraph workflow
 
 -   [ ] Implement `src/graph/workflow.py`.
--   [ ] Create a `StateGraph` using the typed `PipelineState`.
+-   [x] Create a `StateGraph` using the typed `PipelineState`.
 -   [ ] Implement separate nodes for intake, transcription, injection
     checking, PII redaction, summarization/QA, report generation,
     supervisor review, and error handling as specified by the workflow.
 -   [ ] Keep node functions small and isolate exception handling.
 -   [ ] Each node should return only the state fields it changes.
--   [ ] Add conditional routing after intake: continue only if
+-   [x] Add conditional routing after intake: continue only if
     validation succeeds.
--   [ ] Add conditional routing after injection detection: continue to
+-   [x] Add conditional routing after injection detection: continue to
     redaction only if no injection is detected.
--   [ ] Add conditional routing after analysis: route failures to error,
+-   [x] Add conditional routing after analysis: route failures to error,
     critical compliance to supervisor review, and normal cases to
     reporting.
 -   [ ] Add ProofCall evidence/confidence routing: assessments that fail
@@ -850,7 +850,7 @@ the tested components into a controlled workflow.
     review. Keep this policy explicit and independently tested.
 -   [ ] Ensure supervisor review produces a report and persists the call
     with status `flagged_for_review`.
--   [ ] Compile the workflow once at startup rather than per request.
+-   [x] Compile the workflow once at startup rather than per request.
 -   [ ] Ensure every terminal path persists status and emits the
     relevant audit event.
 
