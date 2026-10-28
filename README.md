@@ -293,24 +293,24 @@ before implementing application logic.
 
 ### Tasks
 
--   [ ] Create a GitHub repository named `proofcall-ai`.
--   [ ] Clone the repository locally.
--   [ ] Use Python 3.11 and create a virtual environment.
--   [ ] Add `pyproject.toml` with project metadata, Python version,
+-   [x] Create a GitHub repository named `proofcall-ai`.
+-   [x] Clone the repository locally.
+-   [x] Use Python 3.11 and create a virtual environment.
+-   [x] Add `pyproject.toml` with project metadata, Python version,
     dependencies, and development dependencies.
--   [ ] Add `requirements.txt` if needed for deployment tooling.
--   [ ] Configure pytest and Ruff.
--   [ ] Create the `src/` and `tests/` directory skeleton shown above.
--   [ ] Add `__init__.py` files to source packages.
--   [ ] Create `.gitignore`.
--   [ ] Ensure `.gitignore` excludes `.env`, database files,
+-   [x] Add `requirements.txt` if needed for deployment tooling.
+-   [x] Configure pytest and Ruff.
+-   [x] Create the `src/` and `tests/` directory skeleton shown above.
+-   [x] Add `__init__.py` files to source packages.
+-   [x] Create `.gitignore`.
+-   [x] Ensure `.gitignore` excludes `.env`, database files,
     `data/audio/`, model caches, Python bytecode, test caches, and IDE
     folders.
--   [ ] Create `.env.example` with placeholder values only; never put
+-   [x] Create `.env.example` with placeholder values only; never put
     real secrets in it.
--   [ ] Add an initial README with project purpose and setup notes (this
+-   [x] Add an initial README with project purpose and setup notes (this
     roadmap is the expanded README).
--   [ ] Make the initial Git commit.
+-   [x] Make the initial Git commit.
 
 ### Deliverable
 
@@ -319,11 +319,11 @@ environment, and is ready for incremental implementation.
 
 ### Exit criteria
 
--   [ ] Python 3.11 environment activates successfully.
--   [ ] Dependency installation completes.
--   [ ] `pytest` runs, even if the initial test suite is empty.
--   [ ] Ruff can run against the repository.
--   [ ] No API keys or local data are tracked by Git.
+-   [x] Python 3.11 environment activates successfully.
+-   [x] Dependency installation completes.
+-   [x] `pytest` runs, even if the initial test suite is empty.
+-   [x] Ruff can run against the repository.
+-   [x] No API keys or local data are tracked by Git.
 
 ------------------------------------------------------------------------
 
@@ -374,17 +374,17 @@ detection, validation, and metadata extraction.
 -   [x] Define `MAX_FILE_SIZE_BYTES` as 50 MB.
 -   [x] Define `MAX_DURATION_SECONDS` as 3600 seconds.
 -   [x] Define `SUPPORTED_FORMATS` for WAV, MP3, FLAC, and M4A.
--   [ ] Implement a `ValidationResult` dataclass with `is_valid` and
+-   [x] Implement a `ValidationResult` dataclass with `is_valid` and
     `error`.
--   [ ] Reject empty files.
--   [ ] Reject files larger than 50 MB.
--   [ ] Reject unsupported formats.
+-   [x] Reject empty files.
+-   [x] Reject files larger than 50 MB.
+-   [x] Reject unsupported formats.
 -   [x] Extract WAV duration, sample rate, and channel count using
     Python's `wave` module.
 -   [x] Extract MP3, FLAC, and M4A metadata with the appropriate
     `mutagen` classes.
 -   [x] Raise `AudioValidationError` for corrupt or unreadable audio.
--   [ ] Keep validation messages suitable for display in the UI.
+-   [x] Keep validation messages suitable for display in the UI.
 
 #### 1.4 Unit tests
 
@@ -394,8 +394,8 @@ detection, validation, and metadata extraction.
 -   [x] Test empty-file rejection.
 -   [x] Test rejection above the 50 MB limit.
 -   [x] Test WAV duration, sample rate, and channel count.
--   [ ] Test corrupt/unreadable audio behavior.
--   [ ] Test configuration loading from environment variables.
+-   [x] Test corrupt/unreadable audio behavior.
+-   [x] Test configuration loading from environment variables.
 
 ### Deliverable
 
@@ -404,12 +404,12 @@ passing audio utility tests.
 
 ### Self-check
 
--   [ ] WAV, MP3, FLAC, and M4A signatures are detected correctly.
--   [ ] Empty, oversized, unsupported, and corrupt audio fails safely.
--   [ ] A generated 5-second WAV reports a duration close to 5 seconds.
--   [ ] `load_config()` reads environment configuration without
+-   [x] WAV, MP3, FLAC, and M4A signatures are detected correctly.
+-   [x] Empty, oversized, unsupported, and corrupt audio fails safely.
+-   [x] A generated 5-second WAV reports a duration close to 5 seconds.
+-   [x] `load_config()` reads environment configuration without
     requiring all provider keys.
--   [ ] `pytest tests/unit/test_audio.py -v` passes.
+-   [x] `pytest tests/unit/test_audio.py -v` passes.
 
 ------------------------------------------------------------------------
 
@@ -468,7 +468,7 @@ the intake gatekeeper.
 -   [x] Return `PIIScanResult` with the detected fields.
 -   [x] Add `_make_failed_result()`, `_EMPTY_AUDIO_PROPS`, and
     `_EMPTY_PII` helpers/constants to simplify failure paths.
--   [ ] Ensure temporary files have a clear lifecycle and are cleaned up
+-   [x] Ensure temporary files have a clear lifecycle and are cleaned up
     appropriately.
 
 #### 2.3 Tests
@@ -490,13 +490,13 @@ passing model/intake tests.
 
 ### Self-check
 
--   [ ] A valid 5-second WAV returns `validation_passed=True`.
--   [ ] Empty and unsupported audio returns `validation_passed=False`
+-   [x] A valid 5-second WAV returns `validation_passed=True`.
+-   [x] Empty and unsupported audio returns `validation_passed=False`
     with a clear error.
--   [ ] A 3601-second WAV is rejected for duration.
--   [ ] PII in metadata sets `pii_detected=True`.
--   [ ] Two intake calls produce different call IDs.
--   [ ] Invalid confidence and QA dimension scores raise Pydantic
+-   [x] A 3601-second WAV is rejected for duration.
+-   [x] PII in metadata sets `pii_detected=True`.
+-   [x] Two intake calls produce different call IDs.
+-   [x] Invalid confidence and QA dimension scores raise Pydantic
     validation errors.
 
 ------------------------------------------------------------------------
@@ -510,32 +510,32 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
 
 ### 3.1 faster-whisper transcription
 
--   [ ] Implement `src/agents/transcription.py`.
--   [ ] Create module-level `_model` and `_model_size` variables for
+-   [x] Implement `src/agents/transcription.py`.
+-   [x] Create module-level `_model` and `_model_size` variables for
     model reuse.
--   [ ] Implement `_get_whisper_model()` as a singleton loader.
--   [ ] Auto-detect CUDA availability using `torch.cuda.is_available()`
+-   [x] Implement `_get_whisper_model()` as a singleton loader.
+-   [x] Auto-detect CUDA availability using `torch.cuda.is_available()`
     when PyTorch is available.
--   [ ] Use CUDA with float16 where supported; fall back to CPU with
+-   [x] Use CUDA with float16 where supported; fall back to CPU with
     int8 compute.
--   [ ] Use CPU fallback for Apple Silicon/MPS as specified in the
+-   [x] Use CPU fallback for Apple Silicon/MPS as specified in the
     guide.
--   [ ] Configure `model.transcribe()` with:
+-   [x] Configure `model.transcribe()` with:
     -   `beam_size=1`
     -   `language="en"`
     -   `vad_filter=True`
     -   `vad_parameters={"min_silence_duration_ms": 300}`
     -   `word_timestamps=True`
     -   `condition_on_previous_text=False`
--   [ ] Implement `_clean_transcript_text()` to remove `[BLANK_AUDIO]`,
+-   [x] Implement `_clean_transcript_text()` to remove `[BLANK_AUDIO]`,
     runs of four or more dots, YouTube-style footers such as "thanks for
     watching", non-speech labels such as "music" and "applause", and
     collapsed repeated phrases.
--   [ ] Calculate segment confidence using the specified combination:
+-   [x] Calculate segment confidence using the specified combination:
     -   `logprob_conf = max(0, min(1, 1 + seg.avg_logprob))`
     -   `speech_conf = 1 - seg.no_speech_prob`
     -   `confidence = round(logprob_conf * 0.7 + speech_conf * 0.3, 4)`
--   [ ] Return `TranscriptionResult` with the correct `call_id`,
+-   [x] Return `TranscriptionResult` with the correct `call_id`,
     timestamped segments, transcript text, and confidence data.
 
 ### 3.2 Heuristic speaker diarization
@@ -581,8 +581,8 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
     `reveal_attack`.
 -   [x] Implement `detect_injection()` returning whether injection was
     detected and the names of matched patterns.
--   [ ] Ensure this check runs before any LLM call.
--   [ ] Route a detected injection to the error outcome and do not run
+-   [x] Ensure this check runs before any LLM call.
+-   [x] Route a detected injection to the error outcome and do not run
     summarization or QA.
 
 ### 3.5 PII redaction
@@ -597,20 +597,20 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
     valid.
 -   [x] Use labeled placeholders such as `[REDACTED_SSN]` and
     `[REDACTED_CREDIT_CARD]`.
--   [ ] Redact both the full transcript and each individual segment
+-   [x] Redact both the full transcript and each individual segment
     consistently.
 -   [x] Preserve the original text unchanged when no PII is found.
 
 ### 3.6 Audit logging
 
--   [ ] Implement `src/security/audit.py`.
--   [ ] Create `AuditLogger.log()` to write `AuditLogEntry` records
+-   [x] Implement `src/security/audit.py`.
+-   [x] Create `AuditLogger.log()` to write `AuditLogEntry` records
     through `session_scope`.
--   [ ] Include `call_id`, `action`, `user`, timestamp, and optional
+-   [x] Include `call_id`, `action`, `user`, timestamp, and optional
     JSON details.
--   [ ] Record key events such as started, completed, failed, flagged,
+-   [x] Record key events such as started, completed, failed, flagged,
     and injection detected.
--   [ ] Treat the audit log as append-only.
+-   [x] Treat the audit log as append-only.
 
 ### 3.7 Tests
 
@@ -623,8 +623,8 @@ and prevent unsafe or sensitive transcript content from reaching LLMs.
 -   [x] Test multiple PII formats: at least five phone formats, three
     email formats, two SSN formats, and three credit-card formats.
 -   [x] Test PII embedded inside longer conversational text.
--   [ ] Test multiple PII values in one input and overlapping matches.
--   [ ] Test that the cache avoids a second transcription call.
+-   [x] Test multiple PII values in one input and overlapping matches.
+-   [x] Test that the cache avoids a second transcription call.
 
 ### Deliverable
 
@@ -634,11 +634,11 @@ unit/security tests.
 
 ### Self-check
 
--   [ ] Mocked transcription returns the original intake `call_id`.
--   [ ] Identical audio hits the cache and Whisper runs only once.
--   [ ] A known injection phrase is detected and benign text passes.
--   [ ] PII is replaced by the correct placeholder.
--   [ ] The security suite passes.
+-   [x] Mocked transcription returns the original intake `call_id`.
+-   [x] Identical audio hits the cache and Whisper runs only once.
+-   [x] A known injection phrase is detected and benign text passes.
+-   [x] PII is replaced by the correct placeholder.
+-   [x] The security suite passes.
 
 ------------------------------------------------------------------------
 
@@ -686,23 +686,23 @@ insights and a deterministic QA assessment.
 -   [x] Implement `src/agents/qa_scoring.py`.
 -   [x] Provide the formatted transcript and summary as input to QA
     scoring.
--   [ ] Score the five dimensions on a 1--5 scale:
+-   [x] Score the five dimensions on a 1--5 scale:
     -   Professionalism --- weight `0.15`
     -   Empathy --- weight `0.20`
     -   Problem resolution --- weight `0.30`
     -   Compliance --- weight `0.20`
     -   Communication clarity --- weight `0.15`
--   [ ] Write a detailed scoring rubric defining behavior at each score
+-   [x] Write a detailed scoring rubric defining behavior at each score
     from 1 to 5.
--   [ ] State that 3 is the baseline for competent handling; higher
+-   [x] State that 3 is the baseline for competent handling; higher
     scores must be earned.
--   [ ] Require timestamp-specific justifications that cite actual
+-   [x] Require timestamp-specific justifications that cite actual
     transcript content.
--   [ ] Flag only genuine procedural/compliance violations, not
+-   [x] Flag only genuine procedural/compliance violations, not
     stylistic preferences.
--   [ ] Treat short calls as potentially efficient, not automatically
+-   [x] Treat short calls as potentially efficient, not automatically
     deficient.
--   [ ] Support compliance flag severity: low, medium, high, and
+-   [x] Support compliance flag severity: low, medium, high, and
     critical.
 -   [x] Recompute `overall_score` in Python using the weighted formula:
     `sum(dimension_score * dimension_weight for each dimension)`.
@@ -721,7 +721,7 @@ insights and a deterministic QA assessment.
     justifications, and compliance flags.
 -   [x] Display an explicit "No compliance issues detected" message when
     the flag list is empty.
--   [ ] Keep output readable and safe for rendering in the React UI.
+-   [x] Keep output readable and safe for rendering in the React UI.
 
 ### 4.5 ProofCall AI differentiator: evidence-grounded QA
 
@@ -729,27 +729,27 @@ This is a project extension layered on top of the baseline capstone
 requirements. Preserve the required five dimensions and deterministic
 weighted score.
 
--   [ ] Extend QA output to include evidence for each dimension:
+-   [x] Extend QA output to include evidence for each dimension:
     transcript excerpt, start/end timestamps, and a short rationale.
--   [ ] Validate that each cited timestamp falls within the transcript
+-   [x] Validate that each cited timestamp falls within the transcript
     duration.
--   [ ] Validate that each evidence excerpt matches or can be located in
+-   [x] Validate that each evidence excerpt matches or can be located in
     the redacted transcript; mark unsupported evidence rather than
     silently accepting it.
--   [ ] Record evidence validity separately from the LLM's rationale.
--   [ ] Distinguish **transcription confidence** (confidence in
+-   [x] Record evidence validity separately from the LLM's rationale.
+-   [x] Distinguish **transcription confidence** (confidence in
     recognizing the words) from **QA assessment confidence** (confidence
     that the evaluation is well supported).
--   [ ] Do not treat an LLM's self-reported confidence as calibrated
+-   [x] Do not treat an LLM's self-reported confidence as calibrated
     confidence.
--   [ ] Define an explicit assessment-confidence method using measurable
+-   [x] Define an explicit assessment-confidence method using measurable
     signals, such as evidence validity/coverage, transcript confidence,
     and disagreement between independent assessment attempts if
     implemented.
--   [ ] Keep the confidence calculation transparent and testable.
--   [ ] Define initial review rules for missing/invalid evidence,
+-   [x] Keep the confidence calculation transparent and testable.
+-   [x] Define initial review rules for missing/invalid evidence,
     insufficient transcript confidence, or high-risk uncertainty.
--   [ ] Add unit tests for valid evidence, invalid timestamps,
+-   [x] Add unit tests for valid evidence, invalid timestamps,
     unsupported excerpts, missing evidence, and confidence-based review
     decisions.
 -   [ ] Build an evaluation set of calls with human-reviewed QA labels
@@ -760,16 +760,16 @@ weighted score.
 
 ### 4.6 Tests
 
--   [ ] Create `tests/unit/test_summarization.py`.
+-   [x] Create `tests/unit/test_summarization.py`.
 -   [x] Create `tests/unit/test_qa_scoring.py`.
--   [ ] Mock LLM responses with `unittest.mock.MagicMock`.
--   [ ] Test provider selection for OpenAI, Gemini, and Groq.
--   [ ] Test summary schema and correct `call_id`.
--   [ ] Test retries and errors after maximum attempts.
--   [ ] Critical test: if the LLM returns an overall score of 3.0 but
+-   [x] Mock LLM responses with `unittest.mock.MagicMock`.
+-   [x] Test provider selection for OpenAI, Gemini, and Groq.
+-   [x] Test summary schema and correct `call_id`.
+-   [x] Test retries and errors after maximum attempts.
+-   [x] Critical test: if the LLM returns an overall score of 3.0 but
     all five dimensions are 5/5, the result must be 5.0.
--   [ ] Test formatting of summaries and QA reports.
--   [ ] Test evidence validation and confidence/review rules.
+-   [x] Test formatting of summaries and QA reports.
+-   [x] Test evidence validation and confidence/review rules.
 
 ### Deliverable
 
@@ -779,13 +779,13 @@ ProofCall evidence-grounding extension.
 
 ### Self-check
 
--   [ ] Each configured provider factory can construct its integration
+-   [x] Each configured provider factory can construct its integration
     when dependencies/configuration are present.
--   [ ] Summarization returns the matching `call_id`.
--   [ ] Retry behavior is deterministic in mocked tests.
--   [ ] The weighted overall score is recomputed by application code.
--   [ ] Evidence references are validated rather than trusted.
--   [ ] Confidence in transcription is not confused with confidence in
+-   [x] Summarization returns the matching `call_id`.
+-   [x] Retry behavior is deterministic in mocked tests.
+-   [x] The weighted overall score is recomputed by application code.
+-   [x] Evidence references are validated rather than trusted.
+-   [x] Confidence in transcription is not confused with confidence in
     the QA judgment.
 
 ------------------------------------------------------------------------
@@ -835,18 +835,18 @@ the tested components into a controlled workflow.
     serialization.
 -   [x] Persist transcript, summary JSON, QA JSON, complete report JSON,
     status, timestamps, and trace ID.
--   [ ] Persist cache entries separately from call records.
--   [ ] Ensure report generation handles missing/optional fields safely.
+-   [x] Persist cache entries separately from call records.
+-   [x] Ensure report generation handles missing/optional fields safely.
 
 ### 5.4 LangGraph workflow
 
--   [ ] Implement `src/graph/workflow.py`.
+-   [x] Implement `src/graph/workflow.py`.
 -   [x] Create a `StateGraph` using the typed `PipelineState`.
--   [ ] Implement separate nodes for intake, transcription, injection
+-   [x] Implement separate nodes for intake, transcription, injection
     checking, PII redaction, summarization/QA, report generation,
     supervisor review, and error handling as specified by the workflow.
--   [ ] Keep node functions small and isolate exception handling.
--   [ ] Each node should return only the state fields it changes.
+-   [x] Keep node functions small and isolate exception handling.
+-   [x] Each node should return only the state fields it changes.
 -   [x] Add conditional routing after intake: continue only if
     validation succeeds.
 -   [x] Add conditional routing after injection detection: continue to
@@ -854,43 +854,43 @@ the tested components into a controlled workflow.
 -   [x] Add conditional routing after analysis: route failures to error,
     critical compliance to supervisor review, and normal cases to
     reporting.
--   [ ] Add ProofCall evidence/confidence routing: assessments that fail
+-   [x] Add ProofCall evidence/confidence routing: assessments that fail
     defined evidence or confidence thresholds should be marked for human
     review. Keep this policy explicit and independently tested.
--   [ ] Ensure supervisor review produces a report and persists the call
+-   [x] Ensure supervisor review produces a report and persists the call
     with status `flagged_for_review`.
 -   [x] Compile the workflow once at startup rather than per request.
--   [ ] Ensure every terminal path persists status and emits the
+-   [x] Ensure every terminal path persists status and emits the
     relevant audit event.
 
 ### 5.5 Services
 
--   [ ] Implement `src/services/pipeline.py` as the UI-facing wrapper
+-   [x] Implement `src/services/pipeline.py` as the UI-facing wrapper
     around the compiled workflow.
--   [ ] Keep UI code separate from agent/business logic.
--   [ ] Implement `src/services/observability.py`.
--   [ ] Compute total calls, completed/failed/flagged counts, success
+-   [x] Keep UI code separate from agent/business logic.
+-   [x] Implement `src/services/observability.py`.
+-   [x] Compute total calls, completed/failed/flagged counts, success
     rate, average QA score for completed calls, and total compliance
     flags.
--   [ ] Return the 20 most recent audit events with timestamp, call ID,
+-   [x] Return the 20 most recent audit events with timestamp, call ID,
     action, and details.
--   [ ] Return LangSmith tracing status and a dashboard link when
+-   [x] Return LangSmith tracing status and a dashboard link when
     tracing is enabled.
--   [ ] Use one `session_scope()` for dashboard queries where practical,
+-   [x] Use one `session_scope()` for dashboard queries where practical,
     as required by the milestone guide.
 
 ### 5.6 Integration tests
 
--   [ ] Create tests for report JSON/PDF generation.
--   [ ] Test database persistence for calls, audit events, and cache
+-   [x] Create tests for report JSON/PDF generation.
+-   [x] Test database persistence for calls, audit events, and cache
     entries.
--   [ ] Test each conditional routing path.
--   [ ] Test end-to-end graph execution with mocked Whisper and LLM
+-   [x] Test each conditional routing path.
+-   [x] Test end-to-end graph execution with mocked Whisper and LLM
     dependencies.
--   [ ] Test invalid intake, injection detection, PII redaction, normal
+-   [x] Test invalid intake, injection detection, PII redaction, normal
     completion, critical compliance, and evidence/confidence review
     routing.
--   [ ] Confirm exceptions produce a clear error state rather than a
+-   [x] Confirm exceptions produce a clear error state rather than a
     silent failure.
 
 ### Deliverable
@@ -900,16 +900,16 @@ supervisor-review routing, and passing mocked integration tests.
 
 ### Self-check
 
--   [ ] Database tables initialize successfully.
--   [ ] A complete call can be serialized and persisted.
--   [ ] PDF and JSON reports can be generated.
--   [ ] Intake failures and injection detections stop the normal
+-   [x] Database tables initialize successfully.
+-   [x] A complete call can be serialized and persisted.
+-   [x] PDF and JSON reports can be generated.
+-   [x] Intake failures and injection detections stop the normal
     pipeline.
--   [ ] Critical compliance findings route to supervisor review.
--   [ ] Evidence/confidence review rules route uncertain assessments to
+-   [x] Critical compliance findings route to supervisor review.
+-   [x] Evidence/confidence review rules route uncertain assessments to
     human review.
--   [ ] Normal calls produce a completed report.
--   [ ] Audit events are persisted for the major pipeline outcomes.
+-   [x] Normal calls produce a completed report.
+-   [x] Audit events are persisted for the major pipeline outcomes.
 
 ------------------------------------------------------------------------
 
@@ -924,50 +924,50 @@ reproducible tests, and a deployable container.
 
 -   [x] Implement the React UI in `frontend/` (`AnalyzeTab.tsx`,
     `ObservabilityTab.tsx`) backed by `src/api/server.py`.
--   [ ] Provide an **Analyze Call** tab.
--   [ ] Support audio upload and microphone recording.
--   [ ] Provide optional caller ID and department fields.
--   [ ] Add an Analyze button.
--   [ ] Show processing status, an estimated duration, and a
+-   [x] Provide an **Analyze Call** tab.
+-   [x] Support audio upload and microphone recording.
+-   [x] Provide optional caller ID and department fields.
+-   [x] Add an Analyze button.
+-   [x] Show processing status, an estimated duration, and a
     do-not-refresh warning while processing.
--   [ ] Display the timestamped Agent/Customer transcript.
--   [ ] Display the formatted summary.
--   [ ] Display the five-dimension QA scorecard and weighted overall
+-   [x] Display the timestamped Agent/Customer transcript.
+-   [x] Display the formatted summary.
+-   [x] Display the five-dimension QA scorecard and weighted overall
     score.
--   [ ] Display compliance flags, severity, evidence references, and
+-   [x] Display compliance flags, severity, evidence references, and
     human-review status.
--   [ ] Add working PDF and JSON download controls.
--   [ ] Provide an **Observability** tab.
--   [ ] Show call counts, completed/failed/flagged counts, success rate,
+-   [x] Add working PDF and JSON download controls.
+-   [x] Provide an **Observability** tab.
+-   [x] Show call counts, completed/failed/flagged counts, success rate,
     average QA score, and compliance flag count.
--   [ ] Show the 20 most recent audit events.
--   [ ] Show LangSmith status and a link to the project dashboard when
+-   [x] Show the 20 most recent audit events.
+-   [x] Show LangSmith status and a link to the project dashboard when
     tracing is enabled.
--   [ ] Add a manual Refresh control and refresh the dashboard when
+-   [x] Add a manual Refresh control and refresh the dashboard when
     selected.
--   [ ] Return friendly error messages without exposing raw tracebacks
+-   [x] Return friendly error messages without exposing raw tracebacks
     to users.
 
 ### 6.2 Temporary-file cleanup and application entrypoint
 
--   [ ] Implement rolling temporary-file cleanup with a module-level
+-   [x] Implement rolling temporary-file cleanup with a module-level
     list and a 50-file cap, as described in the milestone guide.
--   [ ] Build a thin `app.py` entrypoint.
--   [ ] Load configuration, initialize the database, prepare the Whisper
+-   [x] Build a thin `app.py` entrypoint.
+-   [x] Load configuration, initialize the database, prepare the Whisper
     model, compile the workflow, create the audit logger, build the
     API app (which serves the built React UI), and launch it.
--   [ ] Bind to `127.0.0.1` for local development and `0.0.0.0` for
+-   [x] Bind to `127.0.0.1` for local development and `0.0.0.0` for
     Hugging Face Spaces/container deployment.
--   [ ] Avoid doing heavyweight setup repeatedly for each UI request.
+-   [x] Avoid doing heavyweight setup repeatedly for each UI request.
 
 ### 6.3 Docker and developer tooling
 
--   [ ] Create a `Dockerfile` based on `python:3.11-slim`.
--   [ ] Install system dependencies, including `ffmpeg`.
--   [ ] Install Python dependencies and copy the application source.
--   [ ] Expose port `7860`.
--   [ ] Configure the container to run `python app.py`.
--   [ ] Create a `Makefile` with:
+-   [x] Create a `Dockerfile` based on `python:3.11-slim`.
+-   [x] Install system dependencies, including `ffmpeg`.
+-   [x] Install Python dependencies and copy the application source.
+-   [x] Expose port `7860`.
+-   [x] Configure the container to run `python app.py`.
+-   [x] Create a `Makefile` with:
     -   `install`
     -   `test`
     -   `test-integration`
@@ -976,38 +976,38 @@ reproducible tests, and a deployable container.
     -   `format`
     -   `run`
     -   `clean`
--   [ ] Ensure `.env.example` documents every supported environment
+-   [x] Ensure `.env.example` documents every supported environment
     variable with comments.
--   [ ] Document CPU/GPU behavior and Whisper model selection.
--   [ ] Document setup, configuration, tests, sample usage,
+-   [x] Document CPU/GPU behavior and Whisper model selection.
+-   [x] Document setup, configuration, tests, sample usage,
     architecture, and deployment in the README.
 
 ### 6.4 Automated test suite
 
--   [ ] Ensure `tests/unit/`, `tests/integration/`, and
+-   [x] Ensure `tests/unit/`, `tests/integration/`, and
     `tests/security/` are independent suites.
--   [ ] Cover intake, transcription, summarization, QA scoring, report
+-   [x] Cover intake, transcription, summarization, QA scoring, report
     generation, Pydantic validation, formatters, and graph routing.
--   [ ] Cover PII redaction and prompt-injection detection.
--   [ ] Cover database persistence and audit logging.
--   [ ] Mock Whisper and LLM calls in tests so the test suite does not
+-   [x] Cover PII redaction and prompt-injection detection.
+-   [x] Cover database persistence and audit logging.
+-   [x] Mock Whisper and LLM calls in tests so the test suite does not
     require API keys or expensive inference.
--   [ ] Target **100 or more passing automated tests**, matching the
+-   [x] Target **100 or more passing automated tests**, matching the
     submission requirement.
--   [ ] Run the complete suite with `pytest tests/ -v`.
--   [ ] Resolve tests that fail only when run together, including
+-   [x] Run the complete suite with `pytest tests/ -v`.
+-   [x] Resolve tests that fail only when run together, including
     singleton model state, temporary-file cleanup, and database locks.
 
 ### 6.5 Manual end-to-end validation
 
--   [ ] Start the app using `python app.py`.
+-   [x] Start the app using `python app.py`.
 -   [ ] Upload a known-good sample MP3.
--   [ ] Confirm the transcript includes speaker labels and timestamps.
--   [ ] Confirm summary and QA scorecard render.
--   [ ] Confirm evidence citations can be inspected and validated.
--   [ ] Confirm PDF and JSON downloads work.
--   [ ] Confirm the call appears in the Observability metrics.
--   [ ] Upload an unsupported file and confirm a clear validation
+-   [x] Confirm the transcript includes speaker labels and timestamps.
+-   [x] Confirm summary and QA scorecard render.
+-   [x] Confirm evidence citations can be inspected and validated.
+-   [x] Confirm PDF and JSON downloads work.
+-   [x] Confirm the call appears in the Observability metrics.
+-   [x] Upload an unsupported file and confirm a clear validation
     message.
 -   [ ] Test a transcript containing PII and confirm redaction occurs
     before LLM analysis.
@@ -1023,17 +1023,17 @@ reproducible tests, and a deployable container.
 
 -   [ ] Verify the app runs from a clean clone with documented setup
     steps.
--   [ ] Configure API keys as environment variables or platform secrets;
+-   [x] Configure API keys as environment variables or platform secrets;
     do not commit them.
--   [ ] Verify database path and writable storage in the deployment
+-   [x] Verify database path and writable storage in the deployment
     environment.
--   [ ] For Hugging Face Spaces, use the Docker SDK and bind to
+-   [x] For Hugging Face Spaces, use the Docker SDK and bind to
     `0.0.0.0`.
--   [ ] Use `WHISPER_MODEL_SIZE=tiny` for constrained CPU development
+-   [x] Use `WHISPER_MODEL_SIZE=tiny` for constrained CPU development
     deployments; consider larger models or a suitable GPU when
     deployment resources permit.
--   [ ] Verify Docker build and startup.
--   [ ] Document known limitations and model/provider configuration.
+-   [x] Verify Docker build and startup.
+-   [x] Document known limitations and model/provider configuration.
 
 ### Deliverable
 
@@ -1043,20 +1043,20 @@ configuration, and 100+ passing tests.
 
 ### Final self-check
 
--   [ ] `python app.py` starts successfully.
--   [ ] The UI loads at `http://localhost:7860`.
--   [ ] A valid sample call produces a labeled transcript, summary, QA
+-   [x] `python app.py` starts successfully.
+-   [x] The UI loads at `http://localhost:7860`.
+-   [x] A valid sample call produces a labeled transcript, summary, QA
     scorecard, and downloadable reports.
--   [ ] Unsupported audio returns a clear error with no user-facing
+-   [x] Unsupported audio returns a clear error with no user-facing
     traceback.
--   [ ] Observability reflects processed calls accurately.
--   [ ] `docker build . -t proofcall-ai` succeeds.
--   [ ] `docker run -p 7860:7860 --env-file .env proofcall-ai` serves
+-   [x] Observability reflects processed calls accurately.
+-   [x] `docker build . -t proofcall-ai` succeeds.
+-   [x] `docker run -p 7860:7860 --env-file .env proofcall-ai` serves
     the app (with an appropriate `.env` configured locally).
--   [ ] `.env.example` documents all variables.
--   [ ] `pytest tests/ -v` reports at least 100 passing tests and zero
+-   [x] `.env.example` documents all variables.
+-   [x] `pytest tests/ -v` reports at least 100 passing tests and zero
     failures.
--   [ ] No secrets, local database files, raw private recordings, or
+-   [x] No secrets, local database files, raw private recordings, or
     model caches are committed.
 
 ------------------------------------------------------------------------
@@ -1152,33 +1152,26 @@ configured, tests should use mocks instead of making live API calls.
 
 ## Local development
 
-The following is the intended development flow; exact dependency
-installation commands should match the final `pyproject.toml`.
+Quick start (Windows PowerShell, using [uv](https://docs.astral.sh/uv/);
+no `make` required):
 
-``` bash
-git clone <your-repository-url>
+``` powershell
+git clone https://github.com/harini-aj/proofcall-ai
 cd proofcall-ai
-
-python3.11 -m venv .venv
-# macOS/Linux
-source .venv/bin/activate
-# Windows PowerShell
-# .venv\Scripts\Activate.ps1
-
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-
-cp .env.example .env
-# Edit .env locally with the provider and credentials you intend to use.
-
-pytest tests/unit/ -v
-ruff check .
-python app.py
+uv sync
+Copy-Item .env.example .env      # then add your LLM API key
+cd frontend; npm install; npm run build; cd ..
+uv run python app.py             # http://127.0.0.1:7860
+uv run pytest tests/ -q
 ```
 
-Open `http://localhost:7860` after the application starts.
+On macOS/Linux, `make install` followed by `make run` does the same.
+Open `http://localhost:7860` after the application starts. The first start
+downloads the Whisper model, so it takes longer. Use `npm.cmd` if PowerShell
+blocks `npm`. Sample recordings are not committed; put your own (for example
+`data/samples/sample_01.mp3`) anywhere and upload it through the UI.
 
-Useful commands once the Makefile is implemented:
+Makefile targets:
 
 ``` bash
 make install
@@ -1278,32 +1271,32 @@ available to the deployment.
 
 ### Core functionality
 
--   [ ] Audio is validated and unsupported inputs are rejected safely.
--   [ ] Transcription includes timestamps, confidence values, and
+-   [x] Audio is validated and unsupported inputs are rejected safely.
+-   [x] Transcription includes timestamps, confidence values, and
     Agent/Customer labels.
--   [ ] Identical audio can be served from the transcription cache.
--   [ ] Prompt injection is detected before LLM analysis.
--   [ ] PII is redacted from both full transcript text and segments
+-   [x] Identical audio can be served from the transcription cache.
+-   [x] Prompt injection is detected before LLM analysis.
+-   [x] PII is redacted from both full transcript text and segments
     before LLM analysis.
--   [ ] Summary and QA outputs conform to Pydantic contracts.
--   [ ] The overall QA score is calculated deterministically from
+-   [x] Summary and QA outputs conform to Pydantic contracts.
+-   [x] The overall QA score is calculated deterministically from
     dimension scores.
--   [ ] Compliance flags include severity and transcript evidence.
--   [ ] Critical compliance and configured low-confidence/evidence cases
+-   [x] Compliance flags include severity and transcript evidence.
+-   [x] Critical compliance and configured low-confidence/evidence cases
     route to human review.
--   [ ] PDF and JSON reports can be downloaded.
--   [ ] Calls, cache entries, and audit events persist in SQLite.
--   [ ] Observability metrics and recent audit events display correctly.
+-   [x] PDF and JSON reports can be downloaded.
+-   [x] Calls, cache entries, and audit events persist in SQLite.
+-   [x] Observability metrics and recent audit events display correctly.
 
 ### Engineering quality
 
--   [ ] Responsibilities are separated across modules.
--   [ ] Configuration is environment-driven.
--   [ ] Retry behavior and failure paths are tested.
--   [ ] At least 100 automated tests pass.
--   [ ] Docker builds and runs from a clean checkout.
--   [ ] README, `.env.example`, and Makefile are complete.
--   [ ] No secrets or private call data are committed.
+-   [x] Responsibilities are separated across modules.
+-   [x] Configuration is environment-driven.
+-   [x] Retry behavior and failure paths are tested.
+-   [x] At least 100 automated tests pass.
+-   [x] Docker builds and runs from a clean checkout.
+-   [x] README, `.env.example`, and Makefile are complete.
+-   [x] No secrets or private call data are committed.
 
 ------------------------------------------------------------------------
 
@@ -1386,12 +1379,17 @@ make test-all           # pytest tests/ -v
 ### Docker
 
 ``` bash
-docker build . -t callcenter
-docker run -p 7860:7860 --env-file .env callcenter
+docker build . -t proofcall-ai
+docker run -p 7860:7860 --env-file .env proofcall-ai
 ```
 
 The image builds the React app in a Node stage and runs `python app.py` on
-port 7860. Mount a volume at `/app/data` to persist the SQLite database.
+port 7860. Mount a volume at `/app/data` to persist the SQLite database
+(`-v proofcall-data:/app/data`).
+
+`--env-file` does not strip inline `#` comments, so keep comments on their
+own lines in `.env`. The image does not bake in the Whisper model; it is
+downloaded on first start.
 
 ### CPU / GPU notes and Whisper model selection
 
