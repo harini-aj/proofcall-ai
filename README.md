@@ -663,7 +663,7 @@ insights and a deterministic QA assessment.
     `src/utils/formatters.py`.
 -   [x] Use
     `llm.with_structured_output(SummaryResult).invoke(messages)`.
--   [ ] Produce call purpose, 3--7 key discussion points, action items
+-   [x] Produce call purpose, 3--7 key discussion points, action items
     with owner and optional deadline, resolution status, sentiment
     trajectory, and named entities.
 -   [x] Ensure the returned `call_id` matches the transcript's

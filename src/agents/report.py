@@ -97,15 +97,16 @@ def generate_report_pdf(report: CallReport) -> bytes:
     ]
 
     summary = report.summary
-    # SummaryResult has no dedicated purpose/sentiment fields; read them if present.
-    purpose = getattr(summary, "purpose", None) or summary.summary
-    sentiment = getattr(summary, "sentiment", None) or _NOT_AVAILABLE
+    purpose = summary.call_purpose or summary.summary
+    sentiment = summary.sentiment or _NOT_AVAILABLE
     story += [
         _para("Summary", h2),
         _para(f"Purpose: {purpose}", body),
         _para(f"Resolution: {summary.resolution_status.value}", body),
         _para(f"Sentiment: {sentiment}", body),
     ]
+    for point in summary.key_discussion_points:
+        story.append(_para(f"Discussion point: {point}", body))
     for item in summary.action_items:
         story.append(_para(f"Action item: {item.description}", body))
 

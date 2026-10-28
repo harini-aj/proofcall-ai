@@ -37,9 +37,11 @@ def run_summarization(transcript: TranscriptionResult) -> SummaryResult:
         SystemMessage(
             content=(
                 "Summarize the call using only information supported by the "
-                "transcript. Capture the call purpose, key discussion points, "
-                "resolution status, action items, and named entities. Do not "
-                "invent missing details."
+                "transcript. Provide: a one-sentence call_purpose; 3-7 "
+                "key_discussion_points; the resolution status; action items; "
+                "named entities; and the customer's sentiment trajectory from "
+                "start to end of the call (for example 'frustrated at start, "
+                "satisfied at end'). Do not invent missing details."
             )
         ),
         HumanMessage(content=f"Transcript:\n{formatted_transcript}"),
