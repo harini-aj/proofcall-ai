@@ -14,7 +14,7 @@ controls, deterministic scoring, persistence, and observability.
 > **Runtime:** Python 3.11+\
 > **Core orchestration:** LangGraph\
 > **Audio transcription:** faster-whisper\
-> **UI:** Gradio
+> **UI:** React (Vite + TypeScript) served by a FastAPI backend
 
 ------------------------------------------------------------------------
 
@@ -39,8 +39,8 @@ controls, deterministic scoring, persistence, and observability.
         agents](#milestone-4--llm-analysis-agents)
     -   [Milestone 5 --- Database, reports, and LangGraph
         pipeline](#milestone-5--database-reports-and-langgraph-pipeline)
-    -   [Milestone 6 --- Gradio UI, observability, testing, and
-        deployment](#milestone-6--gradio-ui-observability-testing-and-deployment)
+    -   [Milestone 6 --- React UI, observability, testing, and
+        deployment](#milestone-6--react-ui-observability-testing-and-deployment)
 -   [ProofCall AI differentiator: evidence-grounded
     QA](#proofcall-ai-differentiator-evidence-grounded-qa)
 -   [Configuration](#configuration)
@@ -121,7 +121,7 @@ should route to supervisor review.
 -   SQLite persistence through SQLAlchemy.
 -   PDF and JSON report generation.
 -   LangGraph conditional routing and isolated error handling.
--   Gradio UI and an observability dashboard.
+-   React UI and an observability dashboard.
 -   Automated unit, integration, and security tests.
 -   Docker-based deployment and environment-driven configuration.
 
@@ -184,7 +184,7 @@ responsibilities explicit.
 
   Supported LLM providers             OpenAI, Gemini, Groq
 
-  UI                                  Gradio
+  UI                                  React, Vite, and FastAPI
 
   Persistence                         SQLite and SQLAlchemy
 
@@ -215,6 +215,7 @@ proofcall-ai/
 ├── app.py
 ├── pyproject.toml
 ├── requirements.txt
+├── requirements-dev.txt
 ├── .env.example
 ├── .gitignore
 ├── Dockerfile
@@ -239,14 +240,14 @@ proofcall-ai/
 │   │   ├── __init__.py
 │   │   ├── injection_detector.py
 │   │   ├── pii_redactor.py
-│   │   └── audit.py
+│   │   └── audit_logger.py
 │   ├── services/
 │   │   ├── __init__.py
 │   │   ├── pipeline.py
 │   │   └── observability.py
-│   ├── ui/
+│   ├── api/
 │   │   ├── __init__.py
-│   │   └── gradio_app.py
+│   │   └── server.py            # FastAPI: /api/* + serves frontend/dist
 │   ├── database/
 │   │   ├── __init__.py
 │   │   ├── models.py
@@ -257,6 +258,14 @@ proofcall-ai/
 │       ├── audio.py
 │       ├── llm_factory.py
 │       └── formatters.py
+├── frontend/                    # React + Vite + TypeScript UI
+│   └── src/
+│       ├── App.tsx
+│       ├── api.ts
+│       ├── wav.ts               # browser recording -> WAV
+│       └── components/
+│           ├── AnalyzeTab.tsx
+│           └── ObservabilityTab.tsx
 └── tests/
     ├── conftest.py
     ├── unit/
@@ -712,7 +721,7 @@ insights and a deterministic QA assessment.
     justifications, and compliance flags.
 -   [x] Display an explicit "No compliance issues detected" message when
     the flag list is empty.
--   [ ] Keep output readable and safe for rendering in the Gradio UI.
+-   [ ] Keep output readable and safe for rendering in the React UI.
 
 ### 4.5 ProofCall AI differentiator: evidence-grounded QA
 
@@ -904,16 +913,17 @@ supervisor-review routing, and passing mocked integration tests.
 
 ------------------------------------------------------------------------
 
-## Milestone 6 --- Gradio UI, observability, testing, and deployment
+## Milestone 6 --- React UI, observability, testing, and deployment
 
 **Suggested duration:** Final milestone
 
 **Purpose:** Deliver a usable end-to-end application, observability,
 reproducible tests, and a deployable container.
 
-### 6.1 Gradio interface
+### 6.1 React interface
 
--   [ ] Implement `src/ui/gradio_app.py`.
+-   [x] Implement the React UI in `frontend/` (`AnalyzeTab.tsx`,
+    `ObservabilityTab.tsx`) backed by `src/api/server.py`.
 -   [ ] Provide an **Analyze Call** tab.
 -   [ ] Support audio upload and microphone recording.
 -   [ ] Provide optional caller ID and department fields.
@@ -945,10 +955,9 @@ reproducible tests, and a deployable container.
 -   [ ] Build a thin `app.py` entrypoint.
 -   [ ] Load configuration, initialize the database, prepare the Whisper
     model, compile the workflow, create the audit logger, build the
-    Gradio app, and launch it.
--   [ ] Use `server_name="127.0.0.1"` for local development and
-    `server_name="0.0.0.0"` for Hugging Face Spaces/container
-    deployment.
+    API app (which serves the built React UI), and launch it.
+-   [ ] Bind to `127.0.0.1` for local development and `0.0.0.0` for
+    Hugging Face Spaces/container deployment.
 -   [ ] Avoid doing heavyweight setup repeatedly for each UI request.
 
 ### 6.3 Docker and developer tooling
@@ -1018,7 +1027,7 @@ reproducible tests, and a deployable container.
     do not commit them.
 -   [ ] Verify database path and writable storage in the deployment
     environment.
--   [ ] For Hugging Face Spaces, use the Gradio SDK and bind to
+-   [ ] For Hugging Face Spaces, use the Docker SDK and bind to
     `0.0.0.0`.
 -   [ ] Use `WHISPER_MODEL_SIZE=tiny` for constrained CPU development
     deployments; consider larger models or a suitable GPU when
@@ -1028,7 +1037,7 @@ reproducible tests, and a deployable container.
 
 ### Deliverable
 
-A submission-ready ProofCall AI application with Gradio UI,
+A submission-ready ProofCall AI application with React UI,
 observability, report downloads, Docker support, documented
 configuration, and 100+ passing tests.
 
@@ -1233,9 +1242,10 @@ available to the deployment.
 
 ### Hugging Face Spaces
 
--   Create a Gradio SDK Space.
+-   Create a Docker SDK Space (the repository `Dockerfile` builds the
+    React UI and serves it on port 7860; set `app_port: 7860`).
 -   Configure required provider API keys as Space secrets.
--   Bind the Gradio server to `0.0.0.0`.
+-   The server binds to `0.0.0.0` automatically when `SPACE_ID` is set.
 -   Use a small Whisper model for limited CPU resources, or select a
     larger model when suitable GPU resources are available.
 -   Verify that the deployment's filesystem and database persistence
@@ -1301,7 +1311,7 @@ available to the deployment.
 
 The capstone's overview describes a three-tab final application,
 including **All MP3 History**, while the detailed milestone and
-submission guidance specifies a two-tab Gradio interface: **Analyze
+submission guidance specifies a two-tab interface (built in React): **Analyze
 Call** and **Observability**. Implement the detailed two-tab scope first
 and confirm with the capstone instructor whether the separate history
 tab is required for evaluation. The underlying database should still
@@ -1312,3 +1322,86 @@ sequentially and passing each self-check before moving on. Keep the
 original required features intact while adding ProofCall AI's
 evidence-grounding and confidence-aware review as a clearly tested
 extension.
+
+------------------------------------------------------------------------
+
+## Setup and usage (React UI)
+
+The UI is a Vite + React + TypeScript app in [frontend/](frontend). It talks to
+a FastAPI backend (`src/api/server.py`) that wraps the LangGraph pipeline.
+
+### Architecture overview
+
+``` text
+React (frontend/)  --/api-->  FastAPI (src/api)  -->  services/pipeline.py
+                                                  -->  LangGraph workflow (src/graph)
+                                                        intake -> transcribe -> injection check
+                                                        -> PII redaction -> summary + QA
+                                                        -> report | supervisor review | error
+                                                  -->  SQLite (src/database), audit log, LangSmith
+```
+
+`python app.py` performs one-time setup (config, database, Whisper model,
+workflow compile, audit logger) and serves the API plus the built React app
+from a single port.
+
+### Setup
+
+Requirements: Python 3.11+, Node 20+, and `ffmpeg` on your PATH.
+
+``` bash
+cp .env.example .env        # then add the API key for your LLM_PROVIDER
+make install                # pip deps, pre-commit hooks, npm install
+# or manually:  uv sync   and   cd frontend && npm install
+```
+
+See [.env.example](.env.example) for every supported variable.
+
+### Run
+
+``` bash
+# Single process (API + built UI) on http://127.0.0.1:7860
+make run                    # builds frontend/, then runs: python app.py
+
+# Development with hot reload: API on :8000, UI on :5173 (proxies /api)
+uv run uvicorn src.api.server:app --port 8000
+cd frontend && npm run dev
+```
+
+The **Analyze Call** tab accepts an uploaded file or a microphone recording
+(converted to WAV in the browser), shows the speaker-labeled transcript,
+summary, QA scorecard, compliance flags, human-review reasons, and PDF/JSON
+downloads. The **Observability** tab shows call counts, success rate, average
+QA score, compliance flags, LangSmith status, and the 20 latest audit events.
+Unsupported or invalid files return a clear message without a traceback.
+
+### Tests
+
+``` bash
+make test               # unit + security
+make test-integration   # integration (mocked pipeline, API, observability)
+make test-all           # pytest tests/ -v
+```
+
+### Docker
+
+``` bash
+docker build . -t callcenter
+docker run -p 7860:7860 --env-file .env callcenter
+```
+
+The image builds the React app in a Node stage and runs `python app.py` on
+port 7860. Mount a volume at `/app/data` to persist the SQLite database.
+
+### CPU / GPU notes and Whisper model selection
+
+-   Transcription uses faster-whisper. It selects CUDA (float16) when
+    PyTorch is installed and reports CUDA available, and otherwise falls
+    back to CPU (int8). `torch` is not in `requirements.txt`, so the
+    default install is CPU-only.
+-   The default `python:3.11-slim` image is CPU-only. For GPU deployment use
+    an NVIDIA CUDA runtime base image, install the CUDA/cuDNN libraries
+    required by CTranslate2, and run with `docker run --gpus all ...`.
+-   Choose `WHISPER_MODEL_SIZE=tiny` or `base` for constrained CPU hosts;
+    `small` is the default; use `medium` or `large-v3` only with a GPU.
+-   The model downloads on first start, so the first launch is slower.

@@ -1,0 +1,31 @@
+:root { font-family: system-ui, sans-serif; color: #1f2430; background: #f4f5f8; }
+body { margin: 0; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin: 0; }
+h2 { margin-top: 0; font-size: 1.15rem; }
+.muted { color: #6b7280; }
+nav { display: flex; gap: 8px; margin: 16px 0; }
+button { padding: 8px 14px; border: 1px solid #c4c9d4; border-radius: 6px; background: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.active, button.primary { background: #3b4cca; color: #fff; border-color: #3b4cca; }
+.card { background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; align-items: end; margin-bottom: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; flex: 1; min-width: 200px; }
+input { padding: 7px; border: 1px solid #c4c9d4; border-radius: 6px; }
+.error { color: #b42318; }
+.warn { color: #92400e; background: #fef3c7; padding: 8px; border-radius: 6px; }
+.review { background: #fff4e5; border: 1px solid #f5b76a; padding: 8px 12px; border-radius: 6px; }
+.badge { padding: 2px 8px; border-radius: 10px; background: #e5e7eb; font-size: 0.8rem; text-transform: capitalize; }
+.badge.completed, .badge.low { background: #d1fae5; }
+.badge.failed, .badge.critical, .badge.high { background: #fee2e2; }
+.badge.flagged_for_review, .badge.medium { background: #fef3c7; }
+.transcript { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; padding: 8px; border: 1px solid #c4c9d4; border-radius: 6px; resize: vertical; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.spread { justify-content: space-between; align-items: center; }
+.spread h2 { margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e1e4ea; vertical-align: top; font-size: 0.9rem; }
+blockquote { margin: 6px 0 0; padding-left: 10px; border-left: 3px solid #c4c9d4; color: #4b5563; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 12px; }
+.stat { margin: 0; }
+.stat .value { font-size: 1.6rem; font-weight: 600; }

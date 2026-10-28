@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
+from datetime import datetime, timezone
 import hashlib
 from importlib import import_module
 from pathlib import Path
@@ -210,11 +211,16 @@ def _save_cache(audio_hash: str, result: TranscriptionResult) -> None:
             """
             INSERT OR REPLACE INTO transcription_cache (
                 audio_hash,
-                transcription_json
+                transcription_json,
+                created_at
             )
-            VALUES (?, ?)
+            VALUES (?, ?, ?)
             """,
-            (audio_hash, result.model_dump_json()),
+            (
+                audio_hash,
+                result.model_dump_json(),
+                datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f"),
+            ),
         )
 
 
