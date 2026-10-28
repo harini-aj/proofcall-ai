@@ -642,40 +642,40 @@ insights and a deterministic QA assessment.
 
 ### 4.1 LLM provider factory
 
--   [ ] Implement `src/utils/llm_factory.py`.
--   [ ] Implement `get_llm(provider, model, timeout)`.
--   [ ] Support OpenAI using `ChatOpenAI` and model `gpt-4o`.
--   [ ] Support Gemini using `ChatGoogleGenerativeAI` and model
+-   [x] Implement `src/utils/llm_factory.py`.
+-   [x] Implement `get_llm(provider, model, timeout)`.
+-   [x] Support OpenAI using `ChatOpenAI` and model `gpt-4o`.
+-   [x] Support Gemini using `ChatGoogleGenerativeAI` and model
     `gemini-2.0-flash`.
--   [ ] Support Groq using `ChatGroq` and model
+-   [x] Support Groq using `ChatGroq` and model
     `llama-3.3-70b-versatile`.
--   [ ] Read the active provider from `LLM_PROVIDER`.
--   [ ] Read API keys, model settings, and timeouts from
+-   [x] Read the active provider from `LLM_PROVIDER`.
+-   [x] Read API keys, model settings, and timeouts from
     configuration/environment rather than hardcoding secrets.
--   [ ] Raise a clear configuration error for unsupported providers or
+-   [x] Raise a clear configuration error for unsupported providers or
     missing required credentials.
 
 ### 4.2 Summarization agent
 
--   [ ] Implement `src/agents/summarization.py`.
--   [ ] Format each transcript segment as `[MM:SS-MM:SS] Speaker: text`.
--   [ ] Implement `secs_to_mmss()` or reuse it from
+-   [x] Implement `src/agents/summarization.py`.
+-   [x] Format each transcript segment as `[MM:SS-MM:SS] Speaker: text`.
+-   [x] Implement `secs_to_mmss()` or reuse it from
     `src/utils/formatters.py`.
--   [ ] Use
+-   [x] Use
     `llm.with_structured_output(SummaryResult).invoke(messages)`.
--   [ ] Produce call purpose, 3--7 key discussion points, action items
+-   [x] Produce call purpose, 3--7 key discussion points, action items
     with owner and optional deadline, resolution status, sentiment
     trajectory, and named entities.
--   [ ] Ensure the returned `call_id` matches the transcript's
+-   [x] Ensure the returned `call_id` matches the transcript's
     `call_id`.
--   [ ] Implement exponential backoff retry for transient failures, with
+-   [x] Implement exponential backoff retry for transient failures, with
     a maximum of three attempts by default.
--   [ ] Raise `SummarizationError` after retries are exhausted.
+-   [x] Raise `SummarizationError` after retries are exhausted.
 
 ### 4.3 QA scoring agent
 
--   [ ] Implement `src/agents/qa_scoring.py`.
--   [ ] Provide the formatted transcript and summary as input to QA
+-   [x] Implement `src/agents/qa_scoring.py`.
+-   [x] Provide the formatted transcript and summary as input to QA
     scoring.
 -   [ ] Score the five dimensions on a 1--5 scale:
     -   Professionalism --- weight `0.15`
@@ -695,22 +695,22 @@ insights and a deterministic QA assessment.
     deficient.
 -   [ ] Support compliance flag severity: low, medium, high, and
     critical.
--   [ ] Recompute `overall_score` in Python using the weighted formula:
+-   [x] Recompute `overall_score` in Python using the weighted formula:
     `sum(dimension_score * dimension_weight for each dimension)`.
--   [ ] Ignore/override the overall score supplied by the LLM.
--   [ ] Implement retries and raise `QAScoringError` after retries are
+-   [x] Ignore/override the overall score supplied by the LLM.
+-   [x] Implement retries and raise `QAScoringError` after retries are
     exhausted.
 
 ### 4.4 Output formatters
 
--   [ ] Implement `src/utils/formatters.py`.
--   [ ] Implement `secs_to_mmss(seconds)` and test values such as
+-   [x] Implement `src/utils/formatters.py`.
+-   [x] Implement `secs_to_mmss(seconds)` and test values such as
     `0 -> "00:00"` and `90 -> "01:30"`.
--   [ ] Implement `format_summary()` with call purpose, discussion
+-   [x] Implement `format_summary()` with call purpose, discussion
     points, action items, resolution, sentiment, and entities.
--   [ ] Implement `format_qa()` with overall score, dimension scores,
+-   [x] Implement `format_qa()` with overall score, dimension scores,
     justifications, and compliance flags.
--   [ ] Display an explicit "No compliance issues detected" message when
+-   [x] Display an explicit "No compliance issues detected" message when
     the flag list is empty.
 -   [ ] Keep output readable and safe for rendering in the Gradio UI.
 
@@ -752,7 +752,7 @@ weighted score.
 ### 4.6 Tests
 
 -   [ ] Create `tests/unit/test_summarization.py`.
--   [ ] Create `tests/unit/test_qa_scoring.py`.
+-   [x] Create `tests/unit/test_qa_scoring.py`.
 -   [ ] Mock LLM responses with `unittest.mock.MagicMock`.
 -   [ ] Test provider selection for OpenAI, Gemini, and Groq.
 -   [ ] Test summary schema and correct `call_id`.
@@ -790,41 +790,41 @@ the tested components into a controlled workflow.
 
 ### 5.1 Database models
 
--   [ ] Implement SQLAlchemy ORM models in `src/database/models.py`
+-   [x] Implement SQLAlchemy ORM models in `src/database/models.py`
     using `DeclarativeBase`.
--   [ ] Create `CallRecord` with fields for ID, unique/indexed
+-   [x] Create `CallRecord` with fields for ID, unique/indexed
     `call_id`, status, audio filename, transcript text, summary JSON, QA
     JSON, report JSON, processing timestamp, and trace ID.
--   [ ] Create `AuditLogEntry` with call ID, action, user, timestamp,
+-   [x] Create `AuditLogEntry` with call ID, action, user, timestamp,
     and details.
--   [ ] Create `TranscriptionCache` with unique/indexed audio hash,
+-   [x] Create `TranscriptionCache` with unique/indexed audio hash,
     transcription JSON, and creation timestamp.
--   [ ] Add indexes appropriate for lookups by call ID, audio hash,
+-   [x] Add indexes appropriate for lookups by call ID, audio hash,
     status, and audit timestamp where applicable.
 
 ### 5.2 Database connection/session management
 
--   [ ] Implement `src/database/connection.py`.
--   [ ] Implement a cached `get_engine()` factory for SQLite.
--   [ ] Add the configured database encryption PRAGMA key listener when
+-   [x] Implement `src/database/connection.py`.
+-   [x] Implement a cached `get_engine()` factory for SQLite.
+-   [x] Add the configured database encryption PRAGMA key listener when
     `DB_ENCRYPTION_KEY` is set, consistent with the selected SQLite
     driver.
--   [ ] Implement `init_db()`.
--   [ ] Implement `session_scope()` with reliable commit/rollback and
+-   [x] Implement `init_db()`.
+-   [x] Implement `session_scope()` with reliable commit/rollback and
     cleanup.
--   [ ] Use a cached sessionmaker factory; do not open an unmanaged raw
+-   [x] Use a cached sessionmaker factory; do not open an unmanaged raw
     connection per request.
--   [ ] Ensure tests can use a fresh temporary database.
+-   [x] Ensure tests can use a fresh temporary database.
 
 ### 5.3 Report generation and persistence
 
--   [ ] Implement `src/agents/report.py`.
--   [ ] Assemble upstream results into a complete `CallReport`.
--   [ ] Generate a downloadable PDF using ReportLab, including summary,
+-   [x] Implement `src/agents/report.py`.
+-   [x] Assemble upstream results into a complete `CallReport`.
+-   [x] Generate a downloadable PDF using ReportLab, including summary,
     QA scores, evidence, and compliance flags.
--   [ ] Generate a downloadable JSON report using Pydantic
+-   [x] Generate a downloadable JSON report using Pydantic
     serialization.
--   [ ] Persist transcript, summary JSON, QA JSON, complete report JSON,
+-   [x] Persist transcript, summary JSON, QA JSON, complete report JSON,
     status, timestamps, and trace ID.
 -   [ ] Persist cache entries separately from call records.
 -   [ ] Ensure report generation handles missing/optional fields safely.
@@ -832,17 +832,17 @@ the tested components into a controlled workflow.
 ### 5.4 LangGraph workflow
 
 -   [ ] Implement `src/graph/workflow.py`.
--   [ ] Create a `StateGraph` using the typed `PipelineState`.
+-   [x] Create a `StateGraph` using the typed `PipelineState`.
 -   [ ] Implement separate nodes for intake, transcription, injection
     checking, PII redaction, summarization/QA, report generation,
     supervisor review, and error handling as specified by the workflow.
 -   [ ] Keep node functions small and isolate exception handling.
 -   [ ] Each node should return only the state fields it changes.
--   [ ] Add conditional routing after intake: continue only if
+-   [x] Add conditional routing after intake: continue only if
     validation succeeds.
--   [ ] Add conditional routing after injection detection: continue to
+-   [x] Add conditional routing after injection detection: continue to
     redaction only if no injection is detected.
--   [ ] Add conditional routing after analysis: route failures to error,
+-   [x] Add conditional routing after analysis: route failures to error,
     critical compliance to supervisor review, and normal cases to
     reporting.
 -   [ ] Add ProofCall evidence/confidence routing: assessments that fail
@@ -850,7 +850,7 @@ the tested components into a controlled workflow.
     review. Keep this policy explicit and independently tested.
 -   [ ] Ensure supervisor review produces a report and persists the call
     with status `flagged_for_review`.
--   [ ] Compile the workflow once at startup rather than per request.
+-   [x] Compile the workflow once at startup rather than per request.
 -   [ ] Ensure every terminal path persists status and emits the
     relevant audit event.
 

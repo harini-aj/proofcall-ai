@@ -57,7 +57,7 @@ def detect_audio_format(audio_data: bytes) -> str:
 def validate_audio_file(audio_data: bytes) -> ValidationResult:
     """Validate audio bytes and return detected format properties."""
     if not audio_data:
-        return ValidationResult(is_valid=False, error="Empty file")
+        return ValidationResult(is_valid=False, error="Audio file is empty")
     if len(audio_data) > MAX_FILE_SIZE_BYTES:
         return ValidationResult(
             is_valid=False,
@@ -158,7 +158,7 @@ def extract_audio_properties(file_path: str | Path) -> AudioProperties:
         raise AudioValidationError("Audio file could not be opened") from error
 
     if file_size == 0:
-        raise AudioValidationError("Empty file")
+        raise AudioValidationError("Audio file is empty")
     if file_size > MAX_FILE_SIZE_BYTES:
         raise AudioValidationError("Audio file exceeds the 50 MB size limit")
 

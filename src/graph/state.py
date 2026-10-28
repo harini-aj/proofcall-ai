@@ -75,6 +75,20 @@ class Entity(BaseModel):
 class SummaryResult(BaseModel):
     call_id: UUID
     summary: str
+    call_purpose: str | None = Field(
+        default=None, description="One sentence stating why the customer called."
+    )
+    key_discussion_points: list[str] = Field(
+        default_factory=list,
+        description="3-7 concise points covering the main topics discussed.",
+    )
+    sentiment: str | None = Field(
+        default=None,
+        description=(
+            "Customer sentiment trajectory over the call, e.g. "
+            "'frustrated at start, satisfied at end'."
+        ),
+    )
     resolution_status: ResolutionStatus
     action_items: list[ActionItem] = Field(default_factory=list)
     entities: list[Entity] = Field(default_factory=list)
