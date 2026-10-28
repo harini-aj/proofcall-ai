@@ -642,40 +642,40 @@ insights and a deterministic QA assessment.
 
 ### 4.1 LLM provider factory
 
--   [ ] Implement `src/utils/llm_factory.py`.
--   [ ] Implement `get_llm(provider, model, timeout)`.
--   [ ] Support OpenAI using `ChatOpenAI` and model `gpt-4o`.
--   [ ] Support Gemini using `ChatGoogleGenerativeAI` and model
+-   [x] Implement `src/utils/llm_factory.py`.
+-   [x] Implement `get_llm(provider, model, timeout)`.
+-   [x] Support OpenAI using `ChatOpenAI` and model `gpt-4o`.
+-   [x] Support Gemini using `ChatGoogleGenerativeAI` and model
     `gemini-2.0-flash`.
--   [ ] Support Groq using `ChatGroq` and model
+-   [x] Support Groq using `ChatGroq` and model
     `llama-3.3-70b-versatile`.
--   [ ] Read the active provider from `LLM_PROVIDER`.
--   [ ] Read API keys, model settings, and timeouts from
+-   [x] Read the active provider from `LLM_PROVIDER`.
+-   [x] Read API keys, model settings, and timeouts from
     configuration/environment rather than hardcoding secrets.
--   [ ] Raise a clear configuration error for unsupported providers or
+-   [x] Raise a clear configuration error for unsupported providers or
     missing required credentials.
 
 ### 4.2 Summarization agent
 
--   [ ] Implement `src/agents/summarization.py`.
--   [ ] Format each transcript segment as `[MM:SS-MM:SS] Speaker: text`.
--   [ ] Implement `secs_to_mmss()` or reuse it from
+-   [x] Implement `src/agents/summarization.py`.
+-   [x] Format each transcript segment as `[MM:SS-MM:SS] Speaker: text`.
+-   [x] Implement `secs_to_mmss()` or reuse it from
     `src/utils/formatters.py`.
--   [ ] Use
+-   [x] Use
     `llm.with_structured_output(SummaryResult).invoke(messages)`.
 -   [ ] Produce call purpose, 3--7 key discussion points, action items
     with owner and optional deadline, resolution status, sentiment
     trajectory, and named entities.
--   [ ] Ensure the returned `call_id` matches the transcript's
+-   [x] Ensure the returned `call_id` matches the transcript's
     `call_id`.
--   [ ] Implement exponential backoff retry for transient failures, with
+-   [x] Implement exponential backoff retry for transient failures, with
     a maximum of three attempts by default.
--   [ ] Raise `SummarizationError` after retries are exhausted.
+-   [x] Raise `SummarizationError` after retries are exhausted.
 
 ### 4.3 QA scoring agent
 
--   [ ] Implement `src/agents/qa_scoring.py`.
--   [ ] Provide the formatted transcript and summary as input to QA
+-   [x] Implement `src/agents/qa_scoring.py`.
+-   [x] Provide the formatted transcript and summary as input to QA
     scoring.
 -   [ ] Score the five dimensions on a 1--5 scale:
     -   Professionalism --- weight `0.15`
@@ -695,22 +695,22 @@ insights and a deterministic QA assessment.
     deficient.
 -   [ ] Support compliance flag severity: low, medium, high, and
     critical.
--   [ ] Recompute `overall_score` in Python using the weighted formula:
+-   [x] Recompute `overall_score` in Python using the weighted formula:
     `sum(dimension_score * dimension_weight for each dimension)`.
--   [ ] Ignore/override the overall score supplied by the LLM.
--   [ ] Implement retries and raise `QAScoringError` after retries are
+-   [x] Ignore/override the overall score supplied by the LLM.
+-   [x] Implement retries and raise `QAScoringError` after retries are
     exhausted.
 
 ### 4.4 Output formatters
 
--   [ ] Implement `src/utils/formatters.py`.
--   [ ] Implement `secs_to_mmss(seconds)` and test values such as
+-   [x] Implement `src/utils/formatters.py`.
+-   [x] Implement `secs_to_mmss(seconds)` and test values such as
     `0 -> "00:00"` and `90 -> "01:30"`.
--   [ ] Implement `format_summary()` with call purpose, discussion
+-   [x] Implement `format_summary()` with call purpose, discussion
     points, action items, resolution, sentiment, and entities.
--   [ ] Implement `format_qa()` with overall score, dimension scores,
+-   [x] Implement `format_qa()` with overall score, dimension scores,
     justifications, and compliance flags.
--   [ ] Display an explicit "No compliance issues detected" message when
+-   [x] Display an explicit "No compliance issues detected" message when
     the flag list is empty.
 -   [ ] Keep output readable and safe for rendering in the Gradio UI.
 
@@ -752,7 +752,7 @@ weighted score.
 ### 4.6 Tests
 
 -   [ ] Create `tests/unit/test_summarization.py`.
--   [ ] Create `tests/unit/test_qa_scoring.py`.
+-   [x] Create `tests/unit/test_qa_scoring.py`.
 -   [ ] Mock LLM responses with `unittest.mock.MagicMock`.
 -   [ ] Test provider selection for OpenAI, Gemini, and Groq.
 -   [ ] Test summary schema and correct `call_id`.
