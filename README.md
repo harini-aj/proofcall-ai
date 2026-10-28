@@ -18,6 +18,9 @@ controls, deterministic scoring, persistence, and observability.
 
 ------------------------------------------------------------------------
 
+<img width="1776" height="831" alt="image" src="https://github.com/user-attachments/assets/1dec377f-3b6e-44c9-829a-b8be8e34d48b" />
+
+
 ## Table of contents
 
 -   [Problem statement](#problem-statement)
