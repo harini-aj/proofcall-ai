@@ -6,8 +6,13 @@ export default function App() {
   const [tab, setTab] = useState<'analyze' | 'observability'>('analyze')
   return (
     <main>
-      <h1>ProofCall AI</h1>
-      <p className="muted">Every assessment backed by evidence.</p>
+      <div className="brand">
+        <div className="logo">◈</div>
+        <div>
+          <h1>ProofCall AI</h1>
+          <p className="tagline">Every assessment backed by evidence.</p>
+        </div>
+      </div>
       <nav>
         <button className={tab === 'analyze' ? 'active' : ''} onClick={() => setTab('analyze')}>
           Analyze Call
